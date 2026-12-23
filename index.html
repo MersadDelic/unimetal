@@ -1,0 +1,31 @@
+<!doctype html><html lang="bs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UniMetal – metalne konstrukcije i ograde</title>
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 Manrope,Arial,sans-serif;background:#fbfbfc;color:#1f242b}section,header,footer{padding:32px 6%}header{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}a{color:#1f242b;margin-right:18px}img{max-width:100%}.dugme,button.b{background:#475260;color:#fff;border:0;border-radius:10px;padding:12px 22px;font:inherit;cursor:pointer;text-decoration:none}.kartice{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.k{background:#eaecef;border-radius:10px;padding:20px}input{font:inherit;padding:10px;width:100%;margin:6px 0 12px}.hero{display:flex;flex-wrap:wrap;gap:40px;align-items:center}.hero>*{flex:1 1 320px}h1{font-size:clamp(34px,6vw,62px);line-height:1.1}.traka{overflow:hidden}.niz{display:flex;flex-wrap:wrap}.pok{flex-wrap:nowrap;width:max-content;animation:k var(--t,30s) linear infinite}.traka:hover .pok{animation-play-state:paused}@keyframes k{to{transform:translateX(-50%)}}figure{margin:0 16px 16px 0;width:280px;max-width:80vw}figure img{width:100%;height:210px;object-fit:cover;border-radius:10px;cursor:zoom-in}dialog{border:0;border-radius:10px;padding:12px;max-width:min(900px,92vw)}dialog img{max-height:80vh;display:block;cursor:zoom-out}dialog::backdrop{background:rgba(20,24,28,.75)}@media(prefers-reduced-motion:reduce){.pok{animation:none}.traka{overflow-x:auto}}</style></head><body>
+<header><div><img src="logo.png" alt="" height="56" style="vertical-align:middle"> <strong style="font-size:28px">UniMetal</strong></div><nav><a href="#usluge">Usluge</a><a href="#galerija">Galerija</a><a href="#kontakt">Kontakt</a></nav></header>
+<section class="hero"><div><h1>Od ideje do montirane konstrukcije</h1><p>3D modeliranje, projektovanje, izrada i montaža metalnih konstrukcija, ograda i dekoracija po želji kupca.</p><a class="dugme" href="#kontakt">Zatražite ponudu</a></div><img id="hero" alt="Rad firme UniMetal" style="border-radius:10px;min-width:0" hidden></section>
+<section id="usluge"><h2>Šta radimo</h2><div class="kartice"><div class='k'><h3>3D modeliranje</h3>Vidite izgled prije izrade.</div><div class='k'><h3>Projektovanje</h3>Mjere, materijali i tehnički crteži.</div><div class='k'><h3>Izrada</h3>Rezanje, zavarivanje i zaštita metala.</div><div class='k'><h3>Montaža</h3>Postavljamo na licu mjesta.</div></div></section>
+<section id="galerija"><h2>Galerija</h2><p id="prazno">Fotografije radova uskoro.</p><div class="traka"><div class="niz" id="niz"></div></div></section>
+<footer id="kontakt" class="k"><h2>Kontakt</h2>Telefon: <a href="tel:+38762731253">+387 62 731 253</a><br>Adresa: <a href="https://www.google.com/maps/search/?api=1&amp;query=43.846233064552,18.321853280067" target="_blank" rel="noopener">Hifzi Bjelevca 5, 71000 Sarajevo, Bosna i Hercegovina</a>
+<div style="position:relative;margin-top:16px"><iframe src="https://www.google.com/maps?q=43.846233064552,18.321853280067&amp;z=16&amp;output=embed" title="Mapa: UniMetal" loading="lazy" style="width:100%;height:320px;border:0;border-radius:10px;display:block"></iframe><a href="https://www.google.com/maps/search/?api=1&amp;query=43.846233064552,18.321853280067" target="_blank" rel="noopener" aria-label="Otvori lokaciju u Google mapama" style="position:absolute;inset:0;margin:0"></a></div></footer>
+<dialog id="d" onclick="this.close()"><img id="v" alt=""></dialog>
+<script>
+// Ako koristite vlastitu domenu, upišite ovdje 'korisnik/repozitorij'
+const REPO='';
+const k=location.hostname.split('.')[0], r=REPO||k+'/'+(location.pathname.split('/')[1]||k+'.github.io');
+function prikazi(f){
+ const h=f.find(x=>/^zaglavlje\./i.test(x));
+ if(h){hero.src='slike/'+encodeURIComponent(h);hero.hidden=false}
+ const g=f.filter(x=>x!==h), pok=g.length>=4;
+ prazno.hidden=g.length>0;
+ niz.classList.toggle('pok',pok); niz.style.setProperty('--t',g.length*5+'s'); niz.textContent='';
+ for(const x of pok?[...g,...g]:g){
+  const n=x.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ');
+  const fig=document.createElement('figure'), i=new Image(), c=document.createElement('figcaption');
+  i.src='slike/'+encodeURIComponent(x); i.alt=c.textContent=n; i.tabIndex=0;
+  fig.append(i,c); niz.append(fig);
+ }
+}
+fetch('https://api.github.com/repos/'+r+'/contents/slike')
+ .then(o=>{if(!o.ok)throw 0;return o.json()})
+ .then(l=>{const f=l.map(x=>x.name).filter(x=>/\.(jpe?g|png|webp)$/i.test(x));try{localStorage.setItem('slike',JSON.stringify(f))}catch(e){}prikazi(f)})
+ .catch(()=>{try{prikazi(JSON.parse(localStorage.getItem('slike'))||[])}catch(e){}});
+function z(e){const i=e.target.closest('figure img');if(i){v.src=i.src;v.alt=i.alt;d.showModal()}}addEventListener('click',z);addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('figure img')){e.preventDefault();z(e)}})</script></body></html>
