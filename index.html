@@ -321,21 +321,23 @@
         }
 
         .logo span {
-            display: flex;
-            /* Stavlja u isti red */
-            align-items: center;
+            display: inline-flex;
+            /* Omogućava fleksibilno poravnanje elemenata unutar spana */
+            flex-direction: column;
+            /* Tekst ide vertikalno */
+            justify-content: center;
             /* Vertikalno centriranje */
-        }
-
-        .logo span b {
-            margin-right: 10px;
-            /* Razmak između UniMetal i tagline */
+            line-height: 1.2;
+            /* Podesi visinu linije da smanji udaljenost */
         }
 
         .logo span small {
+            display: block;
+            /* Mali tekst zauzima cijeli red */
+            margin-top: 0;
+            /* Ukloni dodatni razmak */
             font-size: 0.8em;
-            color: #666;
-            /* Tamnosiva boja za mali tekst */
+            /* Podesi veličinu za tagline */
         }
 
         dialog {
