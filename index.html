@@ -752,7 +752,7 @@
             })
         })();
     </script>
-<dialog id="ponuda" aria-labelledby="pn"><form novalidate>
+<dialog id="ponuda" aria-labelledby="pn"><form name="ponuda" method="POST" data-netlify="true" netlify-honeypot="_honey" novalidate><input type="hidden" name="form-name" value="ponuda"><input type="hidden" name="subject" data-remove-prefix value="UniMetal: novi zahtjev za ponudu">
 <h2 id="pn">Zatražite ponudu</h2><p>Popunite podatke i opišite šta vam treba.</p>
 <div id="k1"><label>Ime i prezime<input name="Ime i prezime" autocomplete="name" required></label><label>Lokacija<input name="Lokacija" autocomplete="address-level2" required></label><label>Broj telefona<input name="Telefon" type="tel" autocomplete="tel" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
 <div id="k2"><label>Opišite šta vam treba<textarea name="Opis" required placeholder="Npr. ograda za dvorište, oko 20 m, s pješačkom kapijom"></textarea></label></div>
@@ -770,8 +770,8 @@ el('zatvori').onclick=()=>m.close();
 f.addEventListener('submit',async e=>{e.preventDefault();
  if(!ispravno())return;
  const b=el('dalje');b.disabled=true;el('poruka').textContent='Šaljem...';
- try{const o=await fetch('https://formsubmit.co/ajax/developer78991@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...Object.fromEntries(new FormData(f)),_subject:'UniMetal: novi zahtjev za ponudu',_template:'table'})});
-  const r=await o.json();if(!o.ok||String(r.success)!=='true')throw 0;
+ try{const o=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
+  if(!o.ok)throw 0;
   prikazi(true);el('poruka').textContent='Hvala! Vaš zahtjev je poslan. Javit ćemo vam se uskoro.'}
  catch(x){el('poruka').textContent='Slanje nije uspjelo. Pokušajte ponovo ili nas pozovite na +387 62 731 253.'}
  b.disabled=false});
