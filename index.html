@@ -562,8 +562,7 @@
                     <summary>Usluge</summary>
                     <div><a href="#usluge">3D modeliranje</a><a href="#usluge">Projektovanje</a><a href="#usluge">Izrada
                             i montaža</a></div>
-                </details><a href="#galerija">Galerija</a><a href="#kontakt">Kontakt</a><a class="btn"
-                    href="#kontakt">Zatražite ponudu →</a>
+                </details><a href="#galerija">Galerija</a><a href="#kontakt">Kontakt</a><span class="btn">Dobro nam došli</span>
             </nav>
         </div>
     </header>
@@ -753,7 +752,7 @@
         })();
     </script>
 <dialog id="ponuda" aria-labelledby="pn"><form name="ponuda" method="POST" data-netlify="true" netlify-honeypot="_honey" novalidate><input type="hidden" name="form-name" value="ponuda"><input type="hidden" name="subject" data-remove-prefix value="UniMetal: novi zahtjev za ponudu">
-<h2 id="pn">Zatražite ponudu</h2><p>Popunite podatke i opišite šta vam treba.</p>
+<h2 id="pn">Zatražite ponudu</h2><p id="uvod">Popunite podatke i opišite šta vam treba.</p>
 <div id="k1"><label>Ime i prezime<input name="Ime i prezime" autocomplete="name" required></label><label>Lokacija<input name="Lokacija" autocomplete="address-level2" required></label><label>Broj telefona<input name="Telefon" type="tel" autocomplete="tel" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
 <div id="k2"><label>Opišite šta vam treba<textarea name="Opis" required placeholder="Npr. ograda za dvorište, oko 20 m, s pješačkom kapijom"></textarea></label></div>
 <input name="_honey" tabindex="-1" autocomplete="off" hidden>
@@ -763,7 +762,7 @@
 <script>
 (()=>{const m=document.getElementById('ponuda'),f=m.querySelector('form'),el=i=>document.getElementById(i);
 let poslano=false;
-function prikazi(gotovo){poslano=gotovo;el('k1').hidden=el('k2').hidden=el('dalje').hidden=gotovo}
+function prikazi(gotovo){poslano=gotovo;el('k1').hidden=el('k2').hidden=el('dalje').hidden=el('pn').hidden=el('uvod').hidden=gotovo}
 const ispravno=()=>[...f.querySelectorAll('[required]')].every(p=>{p.value=p.value.trim();return p.reportValidity()});
 document.querySelectorAll('a.btn').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(poslano){f.reset();prikazi(false)}el('poruka').textContent='';m.showModal()}));
 el('zatvori').onclick=()=>m.close();
