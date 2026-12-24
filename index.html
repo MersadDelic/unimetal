@@ -549,7 +549,7 @@
                 width: calc(100% - 28px)
             }
         }
-    </style>
+    #ponuda{width:min(520px,94vw);max-height:92vh;overflow:auto;border-radius:16px;padding:24px;color:#101c40}#ponuda h2{font-size:24px;text-align:left}#ponuda label{display:block;font-weight:600;font-size:14px;margin-top:12px}#ponuda input,#ponuda textarea{width:100%;margin-top:4px;padding:11px;border:1px solid #b9c8e4;border-radius:8px;font:inherit;font-size:16px}#ponuda textarea{min-height:170px;resize:vertical}#ponuda .red{display:flex;justify-content:space-between;gap:10px;margin-top:18px}#ponuda button{border:0;border-radius:30px;padding:12px 22px;font:inherit;font-weight:600;cursor:pointer;background:#0b55cc;color:#fff}#ponuda button.s{background:#eaf0fa;color:#101c40}#ponuda [hidden]{display:none}#poruka{margin-top:12px;font-weight:600}#ponuda{width:min(820px,94vw);padding:32px}#k1{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}@media(max-width:600px){#ponuda{padding:18px}#k1{grid-template-columns:1fr}#ponuda textarea{min-height:120px}}</style>
 </head>
 
 <body>
@@ -752,6 +752,30 @@
             })
         })();
     </script>
-</body>
+<dialog id="ponuda" aria-labelledby="pn"><form novalidate>
+<h2 id="pn">Zatražite ponudu</h2><p>Popunite podatke i opišite šta vam treba.</p>
+<div id="k1"><label>Ime i prezime<input name="Ime i prezime" autocomplete="name" required></label><label>Lokacija<input name="Lokacija" autocomplete="address-level2" required></label><label>Broj telefona<input name="Telefon" type="tel" autocomplete="tel" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
+<div id="k2"><label>Opišite šta vam treba<textarea name="Opis" required placeholder="Npr. ograda za dvorište, oko 20 m, s pješačkom kapijom"></textarea></label></div>
+<input name="_honey" tabindex="-1" autocomplete="off" hidden>
+<p id="poruka" role="status"></p>
+<div class="red"><button type="button" class="s" id="zatvori">Zatvori</button><span><button id="dalje">Pošalji</button></span></div>
+</form></dialog>
+<script>
+(()=>{const m=document.getElementById('ponuda'),f=m.querySelector('form'),el=i=>document.getElementById(i);
+let poslano=false;
+function prikazi(gotovo){poslano=gotovo;el('k1').hidden=el('k2').hidden=el('dalje').hidden=gotovo}
+const ispravno=()=>[...f.querySelectorAll('[required]')].every(p=>{p.value=p.value.trim();return p.reportValidity()});
+document.querySelectorAll('a.btn').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(poslano){f.reset();prikazi(false)}el('poruka').textContent='';m.showModal()}));
+el('zatvori').onclick=()=>m.close();
+f.addEventListener('submit',async e=>{e.preventDefault();
+ if(!ispravno())return;
+ const b=el('dalje');b.disabled=true;el('poruka').textContent='Šaljem...';
+ try{const o=await fetch('https://formsubmit.co/ajax/developer78991@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...Object.fromEntries(new FormData(f)),_subject:'UniMetal: novi zahtjev za ponudu',_template:'table'})});
+  const r=await o.json();if(!o.ok||String(r.success)!=='true')throw 0;
+  prikazi(true);el('poruka').textContent='Hvala! Vaš zahtjev je poslan. Javit ćemo vam se uskoro.'}
+ catch(x){el('poruka').textContent='Slanje nije uspjelo. Pokušajte ponovo ili nas pozovite na +387 62 731 253.'}
+ b.disabled=false});
+})();
+</script></body>
 
 </html>
