@@ -22,42 +22,6 @@
             color: #101c40;
             line-height: 1.45
         }
-        .kont {
-    display: grid;
-    grid-template-columns: 1.2fr repeat(3, 1fr);
-    align-items: center;
-    gap: 0;
-    margin-bottom: 26px;
-}
-
-.kont > a {
-    display: flex;
-    gap: 18px;
-    align-items: center;
-    min-width: 0;
-    padding: 8px 24px;
-    border-left: 1px solid #b9c8e4;
-    font-size: 13px;
-}
-
-.kont > a span {
-    min-width: 0;
-}
-
-.kont > a b {
-    display: block;
-    font-size: 17px;
-    overflow-wrap: anywhere;
-}
-
-.kont svg {
-    width: 34px;
-    height: 34px;
-    flex: none;
-    fill: #0b55cc;
-    fill-rule: evenodd;
-}
-
 
         .w {
             max-width: 1240px;
@@ -97,20 +61,6 @@
         .logo {
             gap: 14px
         }
-        @media (max-width: 900px) {
-    .kont {
-        grid-template-columns: 1fr;
-        gap: 14px;
-        text-align: center;
-    }
-
-    .kont > a {
-        justify-content: center;
-        border: 0;
-        padding: 12px 0;
-    }
-}
-
 
         .logo img {
             height: 56px
@@ -139,17 +89,6 @@
             cursor: pointer;
             list-style: none
         }
-        @media (max-width: 500px) {
-    .kont > a {
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    .kont > a b {
-        font-size: 16px;
-    }
-}
-
         .logo span {
             display: inline-flex;
             /* Omogućava fleksibilno poravnanje elemenata unutar spana */
@@ -190,19 +129,6 @@
             display: block;
             padding: 6px 0
         }
-
-        .brojac-posjeta {
-    margin-top: 16px;
-    text-align: center;
-    color: #101c40;
-    font-size: 13px;
-}
-
-.brojac-posjeta a {
-    color: #0b4fc4;
-    font-weight: 600;
-}
-
 
         .btn {
             display: inline-block;
@@ -794,14 +720,6 @@ figure img{border-radius:18px;box-shadow:0 8px 20px #0b2a6626}
                         <path
                             d="M12 22s-7-7-7-12a7 7 0 0114 0c0 5-7 12-7 12zM12 12a2.500 2.500 0 100-5 2.500 2.500 0 000 5z" />
                     </svg><span>Posjetite nas<b>Hifzi Bjelevca 5, 71000 Sarajevo</b></span></a>
-                <a href="https://www.facebook.com/unimetal.ba" target="_blank" rel="noopener"
-   aria-label="Facebook UniMetal">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M14 8h3V5h-3c-2.2 0-4 1.8-4 4v2H7v3h3v5h3v-5h3l1-3h-4V9c0-.6.4-1 1-1z"/>
-    </svg>
-    <span>Facebook<b>Pratite nas</b></span>
-</a>
-
             </div>
             <div class="mapa"><iframe
                     src="https://www.google.com/maps?q=43.846233064552,18.321853280067&amp;z=16&amp;output=embed"
@@ -811,9 +729,6 @@ figure img{border-radius:18px;box-shadow:0 8px 20px #0b2a6626}
                     target="_blank" rel="noopener" aria-label="Otvori lokaciju u Google mapama"
                     style="position:absolute;inset:0;margin:0"></a></div>
         </div>
-        </div>
-        </div>
-
     </footer>
     <dialog id="d" onclick="this.close()"><img id="v" alt=""></dialog>
     <script>
