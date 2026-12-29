@@ -1697,7 +1697,7 @@
             prazno.hidden = g.length > 0;
             niz.classList.toggle('pok', pok); niz.style.setProperty('--t', g.length * 5 + 's'); niz.textContent = '';
             for (const x of pok ? [...g, ...g] : g) {
-                const n = /^um[_ ]/i.test(x) ? '' : x.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
+                const n = /^um[_ ]|[-_ ]\(?\d+\)?\.\w+$/i.test(x) ? '' : x.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
                 const fig = document.createElement('figure'), i = new Image(), c = document.createElement('figcaption');
                 i.src = 'slike/' + encodeURIComponent(x); i.alt = c.textContent = n; i.tabIndex = 0;
                 fig.append(i, c); niz.append(fig);

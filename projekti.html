@@ -1481,7 +1481,7 @@ const KATEGORIJE=[
  {kljuc:'ograde',naslov:'Ograde',opis:'Dvorišne, balkonske i terasne ograde po mjeri.',stare:[2,5,8]},
  {kljuc:'kapije',naslov:'Kapije',opis:'Pješačke i kolske kapije usklađene s ogradom.',stare:[1]},
  {kljuc:'stepenista',naslov:'Stepeništa',opis:'Gelenderi i zaštitne ograde za stepeništa.',stare:[3,4,6]},
- {kljuc:'nadstresnice-i-garaze',naslov:'Nadstrešnice i garaže',opis:'Nadstrešnice i montažne garaže, od konstrukcije do gotovog objekta.',stare:[7,13,12,11,9,10,20,21,22]}
+ {kljuc:'nadstresnice-i-garaze',naslov:'Nadstrešnice i garaže',opis:'Nadstrešnice i montažne garaže, od konstrukcije do gotovog objekta.',stare:[7,13,12,11,9,10]}
 ];
 const REPO='MersadDelic/unimetal';
 const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n};
@@ -1502,13 +1502,13 @@ async function nove(){
   const m=x.path.match(/^slike\/(?:projekti\/)?([^/]+)\/([^/]+\.(jpe?g|png|webp))$/i);if(!m)continue;
   const kljuc=m[1].toLowerCase().replace(/[_ ]+/g,'-');let k=kat.find(y=>y.kljuc===kljuc);
   if(!k){const t=kljuc.replace(/-/g,' ');k={kljuc,naslov:t[0].toUpperCase()+t.slice(1),opis:'',slike:[],dodane:[]};kat.push(k)}
-  k.slike=[];k.dodane.push([parseInt(m[2].replace(/\D+/g,''))||0,x.path.slice(6)])}}catch(e){}
+  k.dodane.push([parseInt(m[2].replace(/\D+/g,''))||0,x.path.slice(6)])}}catch(e){}
  stanje.remove();
  kat.forEach((k,i)=>{
   const s=el('section','w pr');s.id='p'+(i+1);
   s.append(el('span','br',String(i+1).padStart(2,'0')),el('h2','',k.naslov),el('p','pod',k.opis));
   const mr=el('div','mr');
-  for(const f of [...(k.dodane.some(x=>x[1].includes('/'))?[]:k.slike),...k.dodane.sort((a,b)=>a[0]-b[0]).map(x=>x[1])]){
+  for(const f of [...k.slike,...k.dodane.sort((a,b)=>a[0]-b[0]).map(x=>x[1])]){
    const sl=el('img');sl.src='slike/'+f.split('/').map(encodeURIComponent).join('/');sl.alt=k.naslov;sl.loading='lazy';sl.tabIndex=0;mr.append(sl)}
   s.append(mr);projekti.append(s);const a=el('a','',k.naslov);a.href='#p'+(i+1);chips.append(a)})})();
 const otvori=e=>{const i=e.target.closest('.mr img');if(i){v.src=i.src;v.alt=i.alt;d.showModal()}};
