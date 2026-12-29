@@ -1475,25 +1475,42 @@
                     došli</span>
             </nav>
         </div>
-    </header><main><div class="w naslovg"><h1>Naši <span style="color:#f2b705">projekti</span></h1><p class="pod">Pogledajte naše radove po kategorijama.</p><nav class="chips" id="chips" aria-label="Kategorije"></nav><p id="stanje">Učitavam projekte...</p></div><div id="projekti"></div><div class="w kraj"><h2>Želite nešto slično?</h2><a href="index.html#ponuda">Zatražite ponudu →</a></div></main><dialog id="d" onclick="this.close()"><img id="v" alt=""></dialog><script>const REPO='MersadDelic/unimetal', OSNOVA='slike/projekti/';
-const url=p=>p.split('/').map(encodeURIComponent).join('/');
-async function popis(){
- try{const o=await fetch('https://api.github.com/repos/'+REPO+'/git/trees/HEAD?recursive=1');if(!o.ok)throw 0;
-  const l=(await o.json()).tree.map(x=>x.path).filter(p=>p.startsWith(OSNOVA));try{localStorage.setItem('projekti',JSON.stringify(l))}catch(e){}return l}
- catch(e){try{return JSON.parse(localStorage.getItem('projekti'))||[]}catch(x){return[]}}}
+    </header><main><div class="w naslovg"><h1>Naši <span style="color:#f2b705">projekti</span></h1><p class="pod">Pogledajte naše radove po kategorijama.</p><nav class="chips" id="chips" aria-label="Kategorije"></nav><p id="stanje">Učitavam projekte...</p></div><div id="projekti"></div><div class="w kraj"><h2>Želite nešto slično?</h2><a href="index.html#ponuda">Zatražite ponudu →</a></div></main><dialog id="d" onclick="this.close()"><img id="v" alt=""></dialog><script>
+// Kategorije. "kljuc" je početak naziva slike u folderu slike, npr. ograde-1.jpg
+const KATEGORIJE=[
+ {kljuc:'ograde',naslov:'Ograde',opis:'Dvorišne, balkonske i terasne ograde po mjeri.',stare:[2,5,8]},
+ {kljuc:'kapije',naslov:'Kapije',opis:'Pješačke i kolske kapije usklađene s ogradom.',stare:[1]},
+ {kljuc:'stepenista',naslov:'Stepeništa',opis:'Gelenderi i zaštitne ograde za stepeništa.',stare:[3,4,6]},
+ {kljuc:'nadstresnice-i-garaze',naslov:'Nadstrešnice i garaže',opis:'Nadstrešnice i montažne garaže, od konstrukcije do gotovog objekta.',stare:[7,13,12,11,9,10]}
+];
+const REPO='MersadDelic/unimetal';
 const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n};
-(async()=>{const l=await popis(),m={};
- for(const p of l){const d=p.slice(OSNOVA.length).split('/');if(d.length!==2)continue;const g=m[d[0]]??={slike:[],opis:false};
-  if(/\.(jpe?g|png|webp)$/i.test(d[1]))g.slike.push(d[1]);else if(d[1]==='opis.txt')g.opis=true}
- const imena=Object.keys(m).filter(k=>m[k].slike.length).sort((a,b)=>a.localeCompare(b,'bs',{numeric:true}));
- if(!imena.length){stanje.textContent='Projekte trenutno nije moguće učitati. Pokušajte kasnije.';return}
- stanje.remove();let br=0;
- for(const k of imena){const g=m[k],put=OSNOVA+k+'/';let t=k.replace(/^\d+[-_ ]*/,'').replace(/[-_]+/g,' '),o='';
-  if(g.opis){try{const r=await fetch(url(put+'opis.txt'));if(r.ok){const red=(await r.text()).trim().split(/\r?\n/);t=red[0]||t;o=red.slice(1).join(' ')}}catch(e){}}
-  const s=el('section','w pr');s.id='p'+(++br);
-  s.append(el('span','br',String(br).padStart(2,'0')),el('h2','',t),el('p','pod',o));
+async function nove(){
+ try{const o=await fetch('https://api.github.com/repos/'+REPO+'/contents/slike');if(!o.ok)throw 0;
+  const l=(await o.json()).map(x=>x.name);try{localStorage.setItem('slikeP',JSON.stringify(l))}catch(e){}return l}
+ catch(e){try{return JSON.parse(localStorage.getItem('slikeP'))||[]}catch(x){return[]}}}
+(async()=>{
+ const kat=KATEGORIJE.map(k=>({...k,slike:k.stare.map(n=>'um_ ('+n+').jpg'),dodane:[]}));
+ for(const f of await nove()){
+  const m=f.match(/^(.+?)[-_ ]+\(?(\d+)\)?\.(jpe?g|png|webp)$/i);if(!m)continue;
+  const kljuc=m[1].toLowerCase().replace(/[_ ]+/g,'-');if(kljuc==='um'||kljuc==='zaglavlje')continue;
+  let k=kat.find(x=>x.kljuc===kljuc);
+  if(!k){const t=kljuc.replace(/-/g,' ');k={kljuc,naslov:t[0].toUpperCase()+t.slice(1),opis:'',slike:[],dodane:[]};kat.push(k)}
+  k.dodane.push([+m[2],f])}
+ // slike iz foldera slike/projekti/<kategorija>/
+ try{const o=await fetch('https://api.github.com/repos/'+REPO+'/git/trees/HEAD?recursive=1');if(o.ok)for(const x of (await o.json()).tree){
+  const m=x.path.match(/^slike\/projekti\/([^/]+)\/([^/]+\.(jpe?g|png|webp))$/i);if(!m)continue;
+  const kljuc=m[1].toLowerCase().replace(/[_ ]+/g,'-');let k=kat.find(y=>y.kljuc===kljuc);
+  if(!k){const t=kljuc.replace(/-/g,' ');k={kljuc,naslov:t[0].toUpperCase()+t.slice(1),opis:'',slike:[],dodane:[]};kat.push(k)}
+  k.slike=[];k.dodane.push([parseInt(m[2].replace(/\D+/g,''))||0,'projekti/'+m[1]+'/'+m[2]])}}catch(e){}
+ stanje.remove();
+ kat.forEach((k,i)=>{
+  const s=el('section','w pr');s.id='p'+(i+1);
+  s.append(el('span','br',String(i+1).padStart(2,'0')),el('h2','',k.naslov),el('p','pod',k.opis));
   const mr=el('div','mr');
-  for(const f of g.slike.sort((a,b)=>a.localeCompare(b,'bs',{numeric:true}))){const i=el('img');i.src=url(put+f);i.alt=t;i.loading='lazy';i.tabIndex=0;mr.append(i)}
-  s.append(mr);projekti.append(s);const a=el('a','',t);a.href='#p'+br;chips.append(a)}})();
+  for(const f of [...(k.dodane.some(x=>x[1].startsWith('projekti/'))?[]:k.slike),...k.dodane.sort((a,b)=>a[0]-b[0]).map(x=>x[1])]){
+   const sl=el('img');sl.src='slike/'+f.split('/').map(encodeURIComponent).join('/');sl.alt=k.naslov;sl.loading='lazy';sl.tabIndex=0;mr.append(sl)}
+  s.append(mr);projekti.append(s);const a=el('a','',k.naslov);a.href='#p'+(i+1);chips.append(a)})})();
 const otvori=e=>{const i=e.target.closest('.mr img');if(i){v.src=i.src;v.alt=i.alt;d.showModal()}};
-addEventListener('click',otvori);addEventListener('keydown',e=>{if(e.key==='Enter')otvori(e)});</script></body></html>
+addEventListener('click',otvori);addEventListener('keydown',e=>{if(e.key==='Enter')otvori(e)});
+</script></body></html>
