@@ -1497,18 +1497,18 @@ async function nove(){
   let k=kat.find(x=>x.kljuc===kljuc);
   if(!k){const t=kljuc.replace(/-/g,' ');k={kljuc,naslov:t[0].toUpperCase()+t.slice(1),opis:'',slike:[],dodane:[]};kat.push(k)}
   k.dodane.push([+m[2],f])}
- // slike iz foldera slike/projekti/<kategorija>/
+ // slike iz foldera slike/<kategorija>/
  try{const o=await fetch('https://api.github.com/repos/'+REPO+'/git/trees/HEAD?recursive=1');if(o.ok)for(const x of (await o.json()).tree){
-  const m=x.path.match(/^slike\/projekti\/([^/]+)\/([^/]+\.(jpe?g|png|webp))$/i);if(!m)continue;
+  const m=x.path.match(/^slike\/(?:projekti\/)?([^/]+)\/([^/]+\.(jpe?g|png|webp))$/i);if(!m)continue;
   const kljuc=m[1].toLowerCase().replace(/[_ ]+/g,'-');let k=kat.find(y=>y.kljuc===kljuc);
   if(!k){const t=kljuc.replace(/-/g,' ');k={kljuc,naslov:t[0].toUpperCase()+t.slice(1),opis:'',slike:[],dodane:[]};kat.push(k)}
-  k.slike=[];k.dodane.push([parseInt(m[2].replace(/\D+/g,''))||0,'projekti/'+m[1]+'/'+m[2]])}}catch(e){}
+  k.slike=[];k.dodane.push([parseInt(m[2].replace(/\D+/g,''))||0,x.path.slice(6)])}}catch(e){}
  stanje.remove();
  kat.forEach((k,i)=>{
   const s=el('section','w pr');s.id='p'+(i+1);
   s.append(el('span','br',String(i+1).padStart(2,'0')),el('h2','',k.naslov),el('p','pod',k.opis));
   const mr=el('div','mr');
-  for(const f of [...(k.dodane.some(x=>x[1].startsWith('projekti/'))?[]:k.slike),...k.dodane.sort((a,b)=>a[0]-b[0]).map(x=>x[1])]){
+  for(const f of [...(k.dodane.some(x=>x[1].includes('/'))?[]:k.slike),...k.dodane.sort((a,b)=>a[0]-b[0]).map(x=>x[1])]){
    const sl=el('img');sl.src='slike/'+f.split('/').map(encodeURIComponent).join('/');sl.alt=k.naslov;sl.loading='lazy';sl.tabIndex=0;mr.append(sl)}
   s.append(mr);projekti.append(s);const a=el('a','',k.naslov);a.href='#p'+(i+1);chips.append(a)})})();
 const otvori=e=>{const i=e.target.closest('.mr img');if(i){v.src=i.src;v.alt=i.alt;d.showModal()}};
